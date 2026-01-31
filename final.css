@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body {
+    margin: 0;
+    background-color: #000;
+    color: #eee;
+    font-family: Poppins;
+    font-size: 12px;
+    overflow: hidden; /* Important for full screen cinematic feel */
+}
+
+a { text-decoration: none; }
+
+header {
+    width: 1140px;
+    max-width: 80%;
+    margin: auto;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+
+header nav {
+    display: flex;
+    gap: 30px;
+}
+header nav a {
+    color: #eee;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-shadow: 0 5px 10px #0004;
+}
+
+/* CAROUSEL CONTAINER */
+.carousel {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+    margin-top: -50px; /* Pull up behind header */
+}
+
+/* LIST ITEMS (The Big Images) */
+.carousel .list .item {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0 0 0 0;
+}
+
+.carousel .list .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Darken image slightly for text readability */
+    filter: brightness(0.6); 
+}
+
+/* TEXT CONTENT POSITIONS */
+.carousel .list .item .content {
+    position: absolute;
+    top: 20%;
+    width: 1140px;
+    max-width: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-right: 30%;
+    box-sizing: border-box;
+    color: #fff;
+    text-shadow: 0 5px 10px #0004;
+}
+
+.carousel .list .item .author {
+    font-weight: bold;
+    letter-spacing: 10px;
+    color: #f63e3e; /* Warning Red for Climate Theme */
+}
+
+.carousel .list .item .title,
+.carousel .list .item .topic {
+    font-size: 5em;
+    font-weight: bold;
+    line-height: 1.3em;
+}
+
+.carousel .list .item .topic {
+    color: #f1683a;
+}
+
+.carousel .list .item .buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 130px);
+    grid-template-rows: 40px;
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.carousel .list .item .buttons button {
+    border: none;
+    background-color: #eee;
+    letter-spacing: 3px;
+    font-family: Poppins;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.carousel .list .item .buttons button:hover {
+    background-color: #f1683a;
+    color: #fff;
+}
+
+/* THUMBNAIL SLIDER (Bottom Right) */
+.thumbnail {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    width: max-content;
+    z-index: 100;
+    display: flex;
+    gap: 20px;
+}
+
+.thumbnail .item {
+    width: 150px;
+    height: 220px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.thumbnail .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+}
+
+.thumbnail .item .content {
+    color: #fff;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+}
+.thumbnail .item .content .title {
+    font-weight: 500;
+}
+.thumbnail .item .content .description {
+    font-weight: 300;
+}
+
+/* ARROWS */
+.arrows {
+    position: absolute;
+    top: 80%;
+    right: 52%;
+    z-index: 100;
+    width: 300px;
+    max-width: 30%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.arrows button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(238, 238, 238, 0.5); /* Semi-transparent */
+    border: none;
+    color: #fff;
+    font-family: monospace;
+    font-weight: bold;
+    transition: .5s;
+    cursor: pointer;
+}
+.arrows button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* === ANIMATION LOGIC === */
+
+/* The first item is always the background. */
+.carousel .list .item:nth-child(1) {
+    z-index: 1;
+}
+
+/* TEXT ANIMATIONS (Only for the active slide, which is item 1) */
+.carousel .list .item:nth-child(1) .content .author,
+.carousel .list .item:nth-child(1) .content .title,
+.carousel .list .item:nth-child(1) .content .topic,
+.carousel .list .item:nth-child(1) .content .des,
+.carousel .list .item:nth-child(1) .content .buttons {
+    transform: translateY(50px);
+    filter: blur(20px);
+    opacity: 0;
+    animation: showContent .5s 1s linear 1 forwards;
+}
+
+/* Stagger the text animations */
+.carousel .list .item:nth-child(1) .content .title { animation-delay: 1.2s !important; }
+.carousel .list .item:nth-child(1) .content .topic { animation-delay: 1.4s !important; }
+.carousel .list .item:nth-child(1) .content .des { animation-delay: 1.6s !important; }
+.carousel .list .item:nth-child(1) .content .buttons { animation-delay: 1.8s !important; }
+
+@keyframes showContent {
+    to {
+        transform: translateY(0px);
+        filter: blur(0px);
+        opacity: 1;
+    }
+}
+
+/* Removed jump effect: animate scale/opacity/border-radius only (no position/size jumps) */
+.carousel.next .list .item:nth-child(1) img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px; /* subtle start, will animate to 0 */
+    transform: scale(1.02); /* slight initial zoom for smoothness */
+    will-change: transform, border-radius, opacity;
+    animation: smoothShow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+    /* keep brightness consistent with other slides */
+    filter: brightness(0.6);
+}
+
+@keyframes smoothShow {
+    from {
+        transform: scale(1.02);
+        opacity: 0.95;
+        border-radius: 8px;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+        border-radius: 0;
+    }
+}
+
+/* HIDE THE PREVIOUS IMAGE (The one leaving) */
+.carousel.next .thumbnail .item:nth-last-child(1) {
+    overflow: hidden;
+    animation: showThumbnail .5s linear 1 forwards;
+}
+@keyframes showThumbnail {
+    from { width: 0; opacity: 0; }
+}
+
+/* PREV BUTTON ANIMATIONS */
+.carousel.prev .list .item:nth-child(2) {
+    z-index: 2;
+}
+.carousel.prev .list .item:nth-child(2) img {
+    animation: outFrame 0.5s linear 1 forwards;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+@keyframes outFrame {
+    to {
+        width: 150px;
+        height: 220px;
+        bottom: 50px;
+        left: 50%;
+        border-radius: 20px;
+    }
+}
+
+/* TIME BAR ANIMATION */
+.carousel .time {
+    position: absolute;
+    z-index: 1000;
+    width: 0%;
+    height: 3px;
+    background-color: #f1683a;
+    left: 0;
+    top: 0;
+}
+.carousel.next .time,
+.carousel.prev .time {
+    animation: runningTime 3s linear 1 forwards;
+}
+@keyframes runningTime {
+    from { width: 100%; }
+    to { width: 0; }
+}
+/* --- UPDATE BODY AT THE TOP OF YOUR FILE --- */
+body {
+    /* Change this from overflow: hidden */
+    overflow-x: hidden; 
+    overflow-y: auto; 
+    /* ... keep other existing body styles ... */
+}
+
+/* --- ADD THIS NEW SECTION AT THE END OF CSS --- */
+
+/* AWARENESS SECTION CONTAINER */
+.awareness {
+    background-color: #0b0b0b; /* Slightly lighter than pure black */
+    padding: 50px 0;
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10; /* Ensure it sits above background elements if any */
+}
+
+.awareness h2 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    background: linear-gradient(to right, #f1683a, #f63e3e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+/* CARD SLIDER WRAPPER */
+.slider-container {
+    width: 1200px;
+    max-width: 90%;
+    position: relative;
+}
+
+.card-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+    /* Hide scrollbar for cleaner look */
+    scrollbar-width: none; 
+}
+.card-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* INDIVIDUAL CARDS */
+.card-item {
+    min-width: 300px;
+    height: 400px;
+    background-color: #1a1a1a;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.5s;
+    border: 1px solid #333;
+}
+
+.card-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(241, 104, 58, 0.2);
+    border-color: #f1683a;
+}
+
+.card-item img {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+    color: #eee;
+}
+
+.card-content h3 {
+    margin: 0 0 10px;
+    color: #f1683a;
+    font-size: 1.5em;
+}
+
+.card-content p {
+    font-size: 0.9em;
+    color: #aaa;
+    line-height: 1.4em;
+}
+
+/* NAVIGATION BUTTONS FOR AWARENESS SLIDER */
+.slider-btns {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none; /* Let clicks pass through to cards if needed */
+}
+
+.slider-btns button {
+    pointer-events: auto;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #f1683a;
+    color: #fff;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #f1683a;
+    z-index: 100;
+}
+
+.slider-btns button:hover {
+    background-color: #fff;
+    color: #f1683a;
+}
+.slider-btns #prev-btn { margin-left: -25px; }
+.slider-btns #next-btn { margin-right: -25px; }
+/* --- DASHBOARD SECTION --- */
+.dashboard-section { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
+.section-title { text-align: center; margin-bottom: 2rem; }
+.section-title h2 { font-size: 2.5rem; color: white; }
+.section-title p { color: var(--text-dim); }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Map gets more space */
+    gap: 2rem;
+    height: 600px;
+}
+
+/* Map Frame */
+.map-frame {
+    width: 100%; height: 100%;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Data Card Styles */
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex; flex-direction: column;
+}
+
+.panel-header { border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.panel-header h3 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; }
+.coords { font-family: monospace; color: var(--text-dim); font-size: 0.8rem; margin-top: 5px; }
+
+/* Stat Rows */
+.stats-container { transition: opacity 0.3s ease; }
+.stat-row { display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; }
+
+.icon-box {
+    width: 50px; height: 50px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; color: var(--primary);
+}
+
+.stat-info { flex: 1; }
+.label { display: block; font-size: 0.85rem; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+.value { font-size: 2rem; font-weight: 700; line-height: 1; }
+
+.status-badge {
+    display: inline-block; padding: 4px 12px;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+    margin-top: 5px; background: rgba(255,255,255,0.1);
+}
+
+/* Temp Bar */
+.progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-top: 8px; overflow: hidden; }
+.fill { height: 100%; background: var(--primary); transition: width 0.5s ease; }
+
+/* Pollutants Grid */
+.pollutants-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--glass-border); }
+.p-box { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 10px; text-align: center; }
+.p-box small { display: block; color: var(--text-dim); font-size: 0.7rem; }
+.p-box strong { font-size: 1.1rem; color: white; }
+
+/* Loader */
+.loader {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-left-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px auto;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+footer { text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.9rem; border-top: 1px solid var(--glass-border); margin-top: 4rem; }
+
+.myH1{
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: white;
+    text-align: center;
+}
+.card-container{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.card{
+    flex: 1;
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+.card1{
+    width: 200px;
+    height:200px
+}
+.card2{
+    width: 500px;
+    height:200px
+}
+.card img{
+    width: 500px;
+    height: auto;
+}
+.card h3{
+    align-items: right, center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+.card p{
+    align-items: right, center;
+    font-size: 1.2rem;
+    color: var(--text);
+}
